@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container" id="loginContainer">
+            <div class="login-box">
+                <h1>💬 Welcome to Chat</h1>
+                <p>Enter your username to join</p>
+                <input type="text" id="usernameInput" placeholder="Enter username..." maxlength="20">
+                <button id="joinBtn">Join Chat</button>
+                <div id="errorMsg" class="error"></div>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chatContainer" style="display:none;">
+            <div class="chat-header">
+                <h2>💬 Real-Time Chat</h2>
+                <div class="online-users">
+                    <span>👥 Online: <span id="userCount">0</span></span>
+                </div>
+            </div>
+
+            <div class="chat-main">
+                <div class="sidebar" id="sidebar">
+                    <h3>Online Users</h3>
+                    <ul id="userList"></ul>
+                </div>
+
+                <div class="chat-area">
+                    <div class="messages" id="messages"></div>
+                    
+                    <div class="typing-indicator" id="typingIndicator"></div>
+                    
+                    <div class="input-area">
+                        <input type="text" id="messageInput" placeholder="Type your message..." maxlength="500">
+                        <button id="sendBtn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
